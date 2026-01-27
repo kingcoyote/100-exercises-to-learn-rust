@@ -1,5 +1,5 @@
 mod ticket {
-    pub(super) struct Ticket {
+    pub struct Ticket {
         title: String,
         description: String,
         status: String,
