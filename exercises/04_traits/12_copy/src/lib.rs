@@ -1,6 +1,9 @@
 // TODO: implement the necessary traits to make the test compile and pass.
 //  You *can't* modify the test.
 
+use std::ops::Add;
+
+#[derive(Copy, Clone, Debug)]
 pub struct WrappingU32 {
     value: u32,
 }
@@ -8,6 +11,24 @@ pub struct WrappingU32 {
 impl WrappingU32 {
     pub fn new(value: u32) -> Self {
         Self { value }
+    }
+}
+
+impl Add for WrappingU32 {
+    type Output = Self;
+
+    fn add(self, rhs : Self) -> Self {
+        if rhs.value < u32::MAX {
+            Self::new(self.value + rhs.value)
+        } else {
+            Self::new(self.value - 1)
+        }
+    }
+}
+
+impl PartialEq for WrappingU32 {
+    fn eq(&self, other: &WrappingU32) -> bool {
+        self.value.eq(&other.value)
     }
 }
 
