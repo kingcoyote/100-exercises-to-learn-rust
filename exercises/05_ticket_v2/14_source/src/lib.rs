@@ -23,6 +23,12 @@ pub enum TicketNewError {
     DescriptionCannotBeEmpty,
     #[error("Description cannot be longer than 500 bytes")]
     DescriptionTooLong,
+    #[error("Status must be either ToDo, InProgress or Done")]
+    StatusInvalid,
+}
+
+impl Source for TicketNewError {
+    source: 
 }
 
 #[derive(Debug, PartialEq, Clone)]
@@ -52,7 +58,7 @@ impl Ticket {
         Ok(Ticket {
             title,
             description,
-            status,
+            status: status.try_into().unwrap()
         })
     }
 }
