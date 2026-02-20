@@ -2,7 +2,40 @@
 //   enforcing that the description is not empty and is not longer than 500 bytes.
 //   Implement the traits required to make the tests pass too.
 
+#[derive(Debug, thiserror::Error)]
+pub enum TicketDescriptionError {
+    #[error("The description cannot be longer than 500 bytes")]
+    TooLong,
+    #[error("The description cannot be empty")]
+    Empty
+}
+
+#[derive(Debug, Clone, PartialEq)]
 pub struct TicketDescription(String);
+
+impl TryFrom<String> for TicketDescription {
+    type Error = TicketDescriptionError;
+
+    fn try_from(input: String) -> Result<Self, Self::Error> {
+        input.as_str().try_into()
+    }
+}
+
+impl TryFrom<&str> for TicketDescription {
+    type Error = TicketDescriptionError;
+
+    fn try_from(value: &str) -> Result<Self, Self::Error> {
+        if value.len() > 500 {
+            return Err(TicketDescriptionError::TooLong)
+        }
+
+        if value == "" {
+            return Err(TicketDescriptionError::Empty)
+        }
+
+        Ok(Self(value.into()))
+    }
+}
 
 #[cfg(test)]
 mod tests {

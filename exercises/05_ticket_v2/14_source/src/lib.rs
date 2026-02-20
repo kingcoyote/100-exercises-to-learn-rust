@@ -1,4 +1,4 @@
-use crate::status::Status;
+use crate::status::{ParseStatusError, Status};
 
 // We've seen how to declare modules in one of the earliest exercises, but
 // we haven't seen how to extract them into separate files.
@@ -23,12 +23,8 @@ pub enum TicketNewError {
     DescriptionCannotBeEmpty,
     #[error("Description cannot be longer than 500 bytes")]
     DescriptionTooLong,
-    #[error("Status must be either ToDo, InProgress or Done")]
-    StatusInvalid,
-}
-
-impl Source for TicketNewError {
-    source: 
+    #[error("{0}")]
+    StatusInvalid(#[from] ParseStatusError)
 }
 
 #[derive(Debug, PartialEq, Clone)]
@@ -54,6 +50,7 @@ impl Ticket {
         }
 
         // TODO: Parse the status string into a `Status` enum.
+        let status = Status::try_from(status)?;
 
         Ok(Ticket {
             title,
