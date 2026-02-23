@@ -34,7 +34,7 @@ impl WeekTemperatures {
     }
 
     pub fn get_temperature(&self, day: Weekday) -> Option<i32> {
-        return self.temperatures[weekday2index(&day)]
+        self.temperatures[weekday2index(&day)]
     }
 
     pub fn set_temperature(&mut self, day: Weekday, temperature: i32) {
